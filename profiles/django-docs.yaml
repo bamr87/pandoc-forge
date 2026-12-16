@@ -1,0 +1,12 @@
+# name: django-docs
+# description: Django / Sphinx documentation — reStructuredText with ATX-style sections, no re-wrapping
+# targets: rst
+#
+# Markdown written anywhere in a Django project becomes docs/ reStructuredText that Sphinx
+# accepts: standalone so the title becomes a page title, wrap none so diffs stay reviewable,
+# and a shallow TOC left to Sphinx's toctree rather than pandoc.
+to: rst
+standalone: true
+wrap: none
+toc: false
+shift-heading-level-by: 0

@@ -1,0 +1,4 @@
+description: GitHub-style alert blockquotes and fenced divs become callout divs
+input: input.md
+args: ["--from=markdown", "--to=html", "--lua-filter=../../../filters/admonitions.lua"]
+expected: expected.html

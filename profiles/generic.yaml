@@ -1,0 +1,15 @@
+# name: generic
+# description: Sensible defaults for any document to any format; MathML for HTML math, no TOC
+# targets: html, docx, epub, latex, typst, pdf, markdown
+#
+# A pandoc defaults file (https://pandoc.org/MANUAL.html#defaults-files). The comment header
+# above is pandoc-forge metadata; pandoc ignores it. Run directly: pandoc --defaults profiles/generic.yaml in.md -o out.docx
+standalone: true
+wrap: auto
+columns: 80
+toc: false
+number-sections: false
+highlight-style: pygments
+html-math-method:
+  method: mathml
+strip-comments: true

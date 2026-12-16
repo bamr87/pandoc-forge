@@ -1,0 +1,12 @@
+# name: harness-docs
+# description: bamr87 hub harness docs — GFM with one paragraph per line (wrap none), ATX headings, pipe tables
+# targets: gfm, markdown
+#
+# The hub's documentation framework (bamr87/bamr87 docs/specs/DOCS.md) requires one paragraph
+# per line so unwrap-prose.py and reviewers see paragraph-level diffs. This profile writes GFM
+# without re-wrapping and keeps the YAML metadata block when the source had one.
+to: gfm+yaml_metadata_block+pipe_tables
+standalone: true
+wrap: none
+markdown-headings: atx
+reference-links: false

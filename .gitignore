@@ -6,6 +6,8 @@ yarn.lock
 pnpm-lock.yaml
 
 # build output
+packages/vscode/bundled/
+packages/vscode/LICENSE
 dist/
 out/
 *.tsbuildinfo

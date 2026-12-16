@@ -1,0 +1,4 @@
+description: Liquid tags and output markup are removed; whole-tag paragraphs disappear
+input: input.md
+args: ["--from=markdown", "--to=gfm", "--lua-filter=../../../filters/strip-jekyll-liquid.lua"]
+expected: expected.md

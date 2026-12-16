@@ -19,104 +19,114 @@ features:
   - id: FEAT-001
     title: "Conversion request → deterministic pandoc argument vector"
     description: "One request shape (input, from, to, output, profile, filters, bibliography, csl, engine, extraArgs) becomes a stable pandoc argv, run through execFile with a timeout and cancellation; never a shell string."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: api
     link: packages/core/src/args.ts
     docs: packages/core/README.md
     tags: [core, conversion]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/args.test.ts
+      - packages/core/src/convert.test.ts
+      - packages/core/src/runner.test.ts
     prd: [FR1, NFR1, NFR2, NFR7]
   - id: FEAT-002
     title: "pandoc detection and version check"
     description: "Find pandoc via setting → PATH → common install paths on macOS, Linux and Windows; parse `pandoc --version`; reject versions below 3.1 with a clear message; a missing pandoc is a reported state, never a crash."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: api
     link: packages/core/src/detect.ts
     docs: packages/core/README.md
     tags: [core, detection]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/detect.test.ts
     prd: [FR2, NFR3, NFR4]
   - id: FEAT-003
     title: "Structured diagnostics from pandoc stderr"
     description: "pandoc warnings and errors parsed into {severity, message, file, line, column} so the Problems panel, the CLI and the Action can show them in place."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: api
     link: packages/core/src/diagnostics.ts
     docs: packages/core/README.md
     tags: [core, diagnostics]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/diagnostics.test.ts
     prd: [FR3]
   - id: FEAT-004
     title: "Profile resolution (pandoc defaults files + metadata)"
     description: "Profiles are pandoc defaults YAML files with a comment header (name, description, targets); resolved from .pandoc-forge/profiles/*.yaml, **/*.defaults.yaml and the bundled library."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: api
     link: packages/core/src/profiles.ts
     docs: profiles/README.md
     tags: [core, profiles]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/profiles.test.ts
     prd: [FR4]
   - id: FEAT-005
     title: "Fleet profiles: generic, jekyll-zer0, django-docs, harness-docs, slides-revealjs, print-pdf-typst"
     description: "Bundled defaults files for each fleet repo type: Jekyll front matter preserved with kramdown-friendly GFM, Sphinx-friendly RST for Django docs, one-paragraph-per-line GFM for harness docs, reveal.js slides, Typst PDF."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: infra
     link: profiles/
     docs: profiles/README.md
     tags: [profiles, jekyll, django, harness]
     date: 2026-12-16
-    tests: []
+    tests:
+      - tests/golden/golden.test.ts
     prd: [FR4, FR10]
   - id: FEAT-006
     title: "Plugin manifest (forge-plugin.yml, apiVersion 1) with JSON Schema and trust gate"
     description: "Plugins declare filters, profiles, templates, readers and writers in forge-plugin.yml, validated against plugins/schema/forge-plugin.schema.json; capabilities.exec defaults to false and non-Lua filters are refused unless the workspace trusts the plugin."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: api
     link: packages/core/src/plugins.ts
     docs: docs/plugin-api.md
     tags: [plugins, security]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/plugins.test.ts
     prd: [FR5, FR12, NFR1]
   - id: FEAT-007
     title: "Lua filter library with golden tests"
     description: "strip-jekyll-liquid, include-files, admonitions (callouts) and mermaid-passthrough, each a Lua filter with a golden input/output pair run against the real pandoc in CI."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: infra
     link: filters/
     docs: filters/README.md
     tags: [filters, lua, golden]
     date: 2026-12-16
-    tests: []
+    tests:
+      - tests/golden/golden.test.ts
     prd: [FR6, FR11]
   - id: FEAT-008
     title: "CLI: convert, batch, profiles, doctor"
     description: "`pandoc-forge convert|batch|profiles|doctor` on the core, with the same detection, profiles, filters and diagnostics as the editor."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: cli
     link: packages/cli/src/cli.ts
     docs: packages/cli/README.md
     tags: [cli]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/cli/src/parse.test.ts
     prd: [FR7]
   - id: FEAT-009
     title: "GitHub Action: install pandoc and run the CLI"
     description: "Composite action on pandoc/actions/setup that installs pandoc and runs pandoc-forge in a consuming repository's CI."
-    implemented: false
-    status: planned
+    implemented: true
+    status: partial
     surface: infra
     link: action/action.yml
     docs: action/README.md
@@ -128,165 +138,183 @@ features:
   - id: FEAT-010
     title: "VS Code: convert file or selection with a format picker"
     description: "Convert the current file or selection to any pandoc output; the QuickPick lists formats from `pandoc --list-output-formats` with a static fallback."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/convert.ts
     docs: packages/vscode/README.md
     tags: [vscode, convert]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/pandocService.test.ts
+      - packages/core/src/formats.test.ts
     prd: [FR8, FR15]
   - id: FEAT-011
     title: "VS Code: profile selection"
     description: "Pick the active profile from .pandoc-forge/profiles/*.yaml, **/*.defaults.yaml and bundled profiles; remembered per workspace."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/profiles.ts
     docs: packages/vscode/README.md
     tags: [vscode, profiles]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/pandocService.test.ts
     prd: [FR8, FR16]
   - id: FEAT-012
     title: "VS Code: live HTML preview (CSP-locked webview)"
     description: "A webview renders the document through pandoc, re-rendered on save and debounced edits, with a strict Content Security Policy and local resources only."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/preview.ts
     docs: packages/vscode/README.md
     tags: [vscode, preview]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/preview.test.ts
     prd: [FR8, FR17, NFR7]
   - id: FEAT-013
     title: "VS Code: export to docx, PDF, EPUB, HTML, Typst, LaTeX, reveal.js"
     description: "One command per target; PDF uses the configured engine (default typst); output next to the source or in the configured output directory."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/export.ts
     docs: packages/vscode/README.md
     tags: [vscode, export]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/util.test.ts
+      - packages/core/src/formats.test.ts
     prd: [FR8, FR18]
   - id: FEAT-014
     title: "VS Code: import docx, HTML, ODT, EPUB into Markdown with media extraction"
     description: "Import a document pandoc can read into Markdown, extracting embedded media into a folder beside the output."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/import.ts
     docs: packages/vscode/README.md
     tags: [vscode, import]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/formats.test.ts
     prd: [FR8, FR19]
   - id: FEAT-015
     title: "VS Code: batch convert a folder with progress and cancellation"
     description: "Explorer context menu on a folder converts every matching file to the chosen format with a progress notification that can be cancelled."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/batch.ts
     docs: packages/vscode/README.md
     tags: [vscode, batch]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/util.test.ts
     prd: [FR8, FR20, NFR7]
   - id: FEAT-016
     title: "VS Code: status bar item, command palette and context menus"
     description: "Status bar shows pandoc version and active profile (click to switch); every command is in the palette; editor and explorer context menus carry the common ones."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/statusBar.ts
     docs: packages/vscode/README.md
     tags: [vscode, ux]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/statusBar.test.ts
     prd: [FR8, FR21]
   - id: FEAT-017
     title: "VS Code: settings"
     description: "pandocForge.pandocPath, pdfEngine, defaultProfile, luaFilters, bibliography, csl, outputDirectory, extraArgs, preview.debounceMs, trustPlugins — typed, documented, executable ones restricted in untrusted workspaces."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/package.json
     docs: packages/vscode/README.md
     tags: [vscode, settings]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/config.test.ts
     prd: [FR8, FR22]
   - id: FEAT-018
     title: "VS Code: Problems panel diagnostics and output channel"
     description: "pandoc errors and warnings appear as diagnostics on the source document; the Pandoc Forge output channel shows the exact command and pandoc's output, never a secret."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/diagnostics.ts
     docs: packages/vscode/README.md
     tags: [vscode, diagnostics]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/diagnostics.test.ts
+      - packages/vscode/src/pandocService.test.ts
     prd: [FR8, FR23, FR3]
   - id: FEAT-019
     title: "VS Code: Lua filter selection"
     description: "Multi-select QuickPick of workspace and bundled Lua filters, applied to conversions and the preview."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/filters.ts
     docs: packages/vscode/README.md
     tags: [vscode, filters]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/pandocService.test.ts
     prd: [FR8, FR24]
   - id: FEAT-020
     title: "VS Code: citations (citeproc, bibliography, CSL)"
     description: "--citeproc with bibliography and CSL from settings or the document's front matter, on every conversion and the preview."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/pandocService.ts
     docs: packages/vscode/README.md
     tags: [vscode, citations]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/frontmatter.test.ts
+      - packages/vscode/src/pandocService.test.ts
     prd: [FR8, FR13]
   - id: FEAT-021
     title: "VS Code: graceful pandoc-missing detection and Doctor"
     description: "A missing or too-old pandoc yields an install-help message, never a crash; `Pandoc Forge: Doctor` reports pandoc, PDF engines, pandoc-crossref, profiles, plugins and trust state."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/commands/doctor.ts
     docs: packages/vscode/README.md
     tags: [vscode, doctor]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/pandocService.test.ts
+      - packages/core/src/doctor.test.ts
     prd: [FR8, FR25, NFR4]
   - id: FEAT-022
     title: "VS Code: workspace trust (limited mode)"
     description: "Limited support in untrusted workspaces: no filters, no plugins, no workspace-level executable settings; the status bar says so."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: ui
     link: packages/vscode/src/trust.ts
     docs: packages/vscode/README.md
     tags: [vscode, security]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/vscode/src/pandocService.test.ts
     prd: [FR8, FR26, FR12]
   # ---------------------------------------------------------- quality / ci
   - id: FEAT-023
     title: "Test suite: unit (mocked runner, mocked vscode), lint, typecheck, golden"
     description: "vitest unit tests for the core and the extension without pandoc; eslint and tsc gates; golden tests that skip without pandoc and are required in CI."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: infra
     link: vitest.config.ts
     docs: tests/README.md
@@ -297,8 +325,8 @@ features:
   - id: FEAT-024
     title: "CI workflow with .vsix artifact"
     description: "ci.yml installs deps, lints, typechecks, runs unit tests, installs pandoc with pandoc/actions/setup, runs golden tests, packages the extension with @vscode/vsce and uploads the .vsix; contents: read; never publishes."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: infra
     link: .github/workflows/ci.yml
     docs: AGENTS.md
@@ -310,14 +338,15 @@ features:
   - id: FEAT-025
     title: "Interop: Quarto-style _extensions/ layout and pandoc-crossref detection"
     description: "The core reads Quarto-style _extensions/NAME/_extension.yml filters as a plugin source; doctor detects pandoc-crossref and PDF engines on PATH; nothing GPL is vendored."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     surface: api
     link: packages/core/src/plugins.ts
     docs: docs/plugin-api.md
     tags: [interop, quarto]
     date: 2026-12-16
-    tests: []
+    tests:
+      - packages/core/src/plugins.test.ts
     prd: [FR14]
   # ------------------------------------------------------------ follow-ups
   - id: FEAT-026

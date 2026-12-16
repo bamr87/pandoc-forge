@@ -1,0 +1,18 @@
+# name: print-pdf-typst
+# description: Print-ready PDF through Typst — A4, numbered sections, table of contents
+# targets: pdf, typst
+#
+# Typst is pandoc's single-binary PDF engine (https://typst.app). The output format is PDF when
+# the output file ends in .pdf; pass `-o out.typ` instead to inspect the intermediate Typst source.
+# pandoc-forge sets the engine explicitly on the command line for PDF requests; this profile also
+# names it so plain `pandoc --defaults` runs agree.
+pdf-engine: typst
+standalone: true
+toc: true
+toc-depth: 2
+number-sections: true
+variables:
+  papersize: a4
+  margin:
+    x: 2.5cm
+    y: 2.5cm

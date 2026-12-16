@@ -1,0 +1,4 @@
+description: an include code block splices parsed files with shifted headings
+input: input.md
+args: ["--from=markdown", "--to=gfm", "--lua-filter=../../../filters/include-files.lua"]
+expected: expected.md

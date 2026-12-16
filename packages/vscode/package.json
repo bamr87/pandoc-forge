@@ -1,30 +1,212 @@
 {
   "name": "pandoc-forge",
   "displayName": "Pandoc Forge",
-  "description": "Convert, export, import, preview and batch-process documents with pandoc: profiles, Lua filters, citations, diagnostics and a doctor",
+  "description": "Convert, export, import, preview and batch-process documents with pandoc: profiles (defaults files), Lua filters, citations, Problems-panel diagnostics and a doctor.",
   "version": "0.1.0",
   "publisher": "bamr87",
   "license": "MIT",
   "private": true,
+  "author": "Amr Abdel-Motaleb",
   "repository": {
     "type": "git",
     "url": "https://github.com/bamr87/pandoc-forge.git",
     "directory": "packages/vscode"
   },
+  "bugs": {
+    "url": "https://github.com/bamr87/pandoc-forge/issues"
+  },
+  "homepage": "https://github.com/bamr87/pandoc-forge#readme",
   "engines": {
     "vscode": "^1.104.0",
     "node": ">=20"
   },
   "categories": [
-    "Other"
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "pandoc",
+    "markdown",
+    "docx",
+    "pdf",
+    "typst",
+    "reveal.js",
+    "convert"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In an untrusted workspace Pandoc Forge converts documents but runs no Lua filters and no plugins, and ignores workspace-level values of the executable settings.",
+      "restrictedConfigurations": [
+        "pandocForge.pandocPath",
+        "pandocForge.extraArgs",
+        "pandocForge.luaFilters",
+        "pandocForge.pdfEngine",
+        "pandocForge.trustPlugins"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:restructuredtext",
+    "onLanguage:latex",
+    "onLanguage:html",
+    "onLanguage:typst",
+    "onLanguage:org",
+    "onLanguage:asciidoc",
+    "workspaceContains:.pandoc-forge/**",
+    "workspaceContains:**/*.defaults.yaml"
   ],
   "main": "./dist/extension.js",
-  "contributes": {},
+  "contributes": {
+    "commands": [
+      { "command": "pandocForge.convert", "title": "Convert Document…", "category": "Pandoc Forge", "icon": "$(arrow-swap)" },
+      { "command": "pandocForge.convertSelection", "title": "Convert Selection…", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.docx", "title": "Export to Word (docx)", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.pdf", "title": "Export to PDF", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.epub", "title": "Export to EPUB", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.html", "title": "Export to HTML", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.typst", "title": "Export to Typst", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.latex", "title": "Export to LaTeX", "category": "Pandoc Forge" },
+      { "command": "pandocForge.export.revealjs", "title": "Export to reveal.js Slides", "category": "Pandoc Forge" },
+      { "command": "pandocForge.import", "title": "Import Document to Markdown…", "category": "Pandoc Forge" },
+      { "command": "pandocForge.batchConvert", "title": "Batch Convert Folder…", "category": "Pandoc Forge" },
+      { "command": "pandocForge.openPreview", "title": "Open Preview", "category": "Pandoc Forge", "icon": "$(open-preview)" },
+      { "command": "pandocForge.selectProfile", "title": "Select Profile…", "category": "Pandoc Forge" },
+      { "command": "pandocForge.selectFilters", "title": "Select Lua Filters…", "category": "Pandoc Forge" },
+      { "command": "pandocForge.doctor", "title": "Doctor", "category": "Pandoc Forge" },
+      { "command": "pandocForge.showOutput", "title": "Show Output", "category": "Pandoc Forge" }
+    ],
+    "submenus": [
+      { "id": "pandocForge.editorSubmenu", "label": "Pandoc Forge" },
+      { "id": "pandocForge.explorerSubmenu", "label": "Pandoc Forge" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "pandocForge.convertSelection", "when": "editorHasSelection" },
+        { "command": "pandocForge.openPreview", "when": "editorLangId" }
+      ],
+      "editor/title": [
+        { "command": "pandocForge.openPreview", "when": "editorLangId == markdown || editorLangId == restructuredtext || editorLangId == org || editorLangId == typst", "group": "navigation" }
+      ],
+      "editor/context": [
+        { "submenu": "pandocForge.editorSubmenu", "group": "1_modification@9" }
+      ],
+      "pandocForge.editorSubmenu": [
+        { "command": "pandocForge.convert", "group": "1_convert@1" },
+        { "command": "pandocForge.convertSelection", "when": "editorHasSelection", "group": "1_convert@2" },
+        { "command": "pandocForge.openPreview", "group": "1_convert@3" },
+        { "command": "pandocForge.export.docx", "group": "2_export@1" },
+        { "command": "pandocForge.export.pdf", "group": "2_export@2" },
+        { "command": "pandocForge.export.html", "group": "2_export@3" },
+        { "command": "pandocForge.export.epub", "group": "2_export@4" },
+        { "command": "pandocForge.export.typst", "group": "2_export@5" },
+        { "command": "pandocForge.export.latex", "group": "2_export@6" },
+        { "command": "pandocForge.export.revealjs", "group": "2_export@7" },
+        { "command": "pandocForge.selectProfile", "group": "3_settings@1" },
+        { "command": "pandocForge.selectFilters", "group": "3_settings@2" }
+      ],
+      "explorer/context": [
+        { "submenu": "pandocForge.explorerSubmenu", "group": "7_modification@9" }
+      ],
+      "pandocForge.explorerSubmenu": [
+        { "command": "pandocForge.convert", "when": "!explorerResourceIsFolder", "group": "1_convert@1" },
+        { "command": "pandocForge.import", "when": "resourceExtname =~ /^\\.(docx|html|htm|odt|epub|rtf|tex|rst|org|ipynb|typ|fb2|opml)$/i", "group": "1_convert@2" },
+        { "command": "pandocForge.batchConvert", "when": "explorerResourceIsFolder", "group": "1_convert@3" },
+        { "command": "pandocForge.export.docx", "when": "!explorerResourceIsFolder", "group": "2_export@1" },
+        { "command": "pandocForge.export.pdf", "when": "!explorerResourceIsFolder", "group": "2_export@2" },
+        { "command": "pandocForge.export.html", "when": "!explorerResourceIsFolder", "group": "2_export@3" }
+      ]
+    },
+    "configuration": {
+      "title": "Pandoc Forge",
+      "properties": {
+        "pandocForge.pandocPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `pandoc` executable. Empty: search `PATH`, then common install locations. Restricted in untrusted workspaces.",
+          "scope": "machine-overridable"
+        },
+        "pandocForge.pdfEngine": {
+          "type": "string",
+          "default": "typst",
+          "enum": ["typst", "pdflatex", "xelatex", "lualatex", "latexmk", "tectonic", "context", "wkhtmltopdf", "weasyprint", "prince", "pagedjs-cli", "pdfroff"],
+          "markdownDescription": "PDF engine for **Export to PDF** (`--pdf-engine`). `typst` is a single binary; LaTeX engines need a TeX distribution. Restricted in untrusted workspaces."
+        },
+        "pandocForge.defaultProfile": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Profile (pandoc defaults file) used when none is selected in the workspace: a bundled name (`generic`, `jekyll-zer0`, `django-docs`, `harness-docs`, `slides-revealjs`, `print-pdf-typst`), a workspace profile name, or a path."
+        },
+        "pandocForge.luaFilters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Lua filters always applied: bundled names (`admonitions`, `include-files`, `mermaid-passthrough`, `strip-jekyll-liquid`) or paths. Restricted in untrusted workspaces."
+        },
+        "pandocForge.bibliography": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Bibliography files (`--bibliography`). Setting one enables `--citeproc` when `#pandocForge.citeproc#` is `auto`."
+        },
+        "pandocForge.csl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "CSL style file (`--csl`)."
+        },
+        "pandocForge.citeproc": {
+          "type": "string",
+          "enum": ["auto", "always", "never"],
+          "default": "auto",
+          "markdownDescription": "`auto`: pass `--citeproc` when a bibliography is configured or the document's front matter has `bibliography:`/`references:`."
+        },
+        "pandocForge.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Where exports are written. Empty: next to the source. Supports `${workspaceFolder}`, `${fileDirname}` and `${fileBasenameNoExtension}`; a relative path is resolved against the workspace folder."
+        },
+        "pandocForge.extraArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Extra pandoc arguments appended to every conversion, one array item per argument (never a shell string). Restricted in untrusted workspaces."
+        },
+        "pandocForge.preview.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "minimum": 50,
+          "maximum": 10000,
+          "markdownDescription": "Delay after the last edit before the preview re-renders. Saving renders immediately."
+        },
+        "pandocForge.trustPlugins": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Plugin names whose non-Lua filters (Python, shell, JSON) may run, in a trusted workspace only. `*` trusts every plugin. Lua filters never need this. Restricted in untrusted workspaces."
+        },
+        "pandocForge.timeoutMs": {
+          "type": "number",
+          "default": 120000,
+          "minimum": 1000,
+          "markdownDescription": "Maximum time one pandoc run may take."
+        }
+      }
+    }
+  },
   "scripts": {
-    "build": "echo 'extension build lands with the MVP PR'",
-    "package": "echo 'vsce package lands with the MVP PR'"
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npm run build && vsce package --no-dependencies --out pandoc-forge-$npm_package_version.vsix",
+    "clean": "rm -rf dist bundled *.vsix"
   },
   "devDependencies": {
-    "@types/vscode": "1.104.0"
+    "@types/vscode": "1.104.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.28.0"
   }
 }

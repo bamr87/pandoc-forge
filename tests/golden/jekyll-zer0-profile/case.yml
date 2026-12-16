@@ -1,0 +1,4 @@
+description: the jekyll-zer0 profile keeps front matter, strips Liquid and preserves line breaks
+input: input.md
+args: ["--defaults=../../../profiles/jekyll-zer0.yaml"]
+expected: expected.md
