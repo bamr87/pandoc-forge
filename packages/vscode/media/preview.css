@@ -1,0 +1,49 @@
+/* Pandoc Forge preview — follows the editor theme through VS Code's CSS variables. */
+:root { color-scheme: light dark; }
+body {
+  font-family: var(--vscode-editor-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-editor-font-size, 14px);
+  line-height: 1.6;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editor-background);
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem 2rem 4rem;
+}
+a { color: var(--vscode-textLink-foreground); }
+a:hover { color: var(--vscode-textLink-activeForeground); }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin-top: 1.5em; }
+h1 { border-bottom: 1px solid var(--vscode-editorWidget-border, #8884); padding-bottom: .3em; }
+pre, code { font-family: var(--vscode-editor-font-family, monospace); }
+pre {
+  background: var(--vscode-textCodeBlock-background, #8881);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+  overflow: auto;
+}
+code { background: var(--vscode-textCodeBlock-background, #8881); padding: .1em .3em; border-radius: 3px; }
+pre code { background: none; padding: 0; }
+blockquote {
+  border-left: 4px solid var(--vscode-textBlockQuote-border, #8888);
+  background: var(--vscode-textBlockQuote-background, transparent);
+  margin: 1em 0; padding: .25em 1em;
+}
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid var(--vscode-editorWidget-border, #8884); padding: .3em .6em; }
+th { background: var(--vscode-editorWidget-background, #8881); }
+img, video { max-width: 100%; height: auto; }
+figure { margin: 1em 0; text-align: center; }
+figcaption { font-size: .9em; opacity: .8; }
+.callout { border-left: 4px solid var(--vscode-textLink-foreground); background: var(--vscode-textBlockQuote-background, #8881); padding: .5em 1em; margin: 1em 0; border-radius: 0 4px 4px 0; }
+.callout-title { font-weight: 600; margin-bottom: .25em; }
+.callout-title p { margin: 0; }
+.callout-warning, .callout-caution { border-left-color: var(--vscode-editorWarning-foreground, #e9a700); }
+.callout-danger, .callout-important { border-left-color: var(--vscode-editorError-foreground, #d33); }
+.callout-tip { border-left-color: var(--vscode-terminal-ansiGreen, #2a2); }
+pre.mermaid { white-space: pre; }
+.forge-status { position: fixed; top: 0; right: 0; font-size: .75rem; opacity: .7; padding: .15rem .5rem; background: var(--vscode-editorWidget-background); border-bottom-left-radius: 4px; }
+.forge-error { color: var(--vscode-editorError-foreground, #d33); white-space: pre-wrap; }
+#forge-title-block-header, header#title-block-header { margin-bottom: 2rem; }
+.sourceCode .kw { color: var(--vscode-symbolIcon-keywordForeground, #a626a4); }
+.sourceCode .st { color: var(--vscode-symbolIcon-stringForeground, #50a14f); }
+.sourceCode .co { opacity: .7; font-style: italic; }

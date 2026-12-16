@@ -20,8 +20,11 @@ The build-vs-adopt record behind every one of those choices is [docs/research/bu
 
 - [docs/README.md](docs/README.md) — the docs index
 - [docs/research/build-vs-adopt.md](docs/research/build-vs-adopt.md) — why pandoc, defaults files, Lua filters, Typst, and what was deliberately not adopted
-- [docs/plugin-api.md](docs/plugin-api.md) — the plugin manifest contract (lands with the first implementation PR)
-- [profiles/README.md](profiles/README.md) and [filters/README.md](filters/README.md) — the profile and filter libraries (land with the first implementation PR)
+- [docs/plugin-api.md](docs/plugin-api.md) — the plugin manifest contract
+- [profiles/README.md](profiles/README.md) and [filters/README.md](filters/README.md) — the profile and filter libraries
+- [packages/vscode/README.md](packages/vscode/README.md) — the VS Code extension: commands, settings, security
+- [action/README.md](action/README.md) — the GitHub Action
+- [tests/README.md](tests/README.md) — golden tests
 
 ## Getting started
 

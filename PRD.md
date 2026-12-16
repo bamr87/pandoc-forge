@@ -99,34 +99,34 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 | ID | Feature | Status | Where | Requirements |
 | --- | --- | --- | --- | --- |
-| [FEAT-001](features/features.yml) | Conversion request → deterministic pandoc argument vector | planned | `packages/core/src/args.ts` · [`packages/core/README.md`](packages/core/README.md) | FR1, NFR1, NFR2, NFR7 |
-| [FEAT-002](features/features.yml) | pandoc detection and version check | planned | `packages/core/src/detect.ts` · [`packages/core/README.md`](packages/core/README.md) | FR2, NFR3, NFR4 |
-| [FEAT-003](features/features.yml) | Structured diagnostics from pandoc stderr | planned | `packages/core/src/diagnostics.ts` · [`packages/core/README.md`](packages/core/README.md) | FR3 |
-| [FEAT-004](features/features.yml) | Profile resolution (pandoc defaults files + metadata) | planned | `packages/core/src/profiles.ts` · `profiles/README.md` | FR4 |
-| [FEAT-005](features/features.yml) | Fleet profiles: generic, jekyll-zer0, django-docs, harness-docs, slides-revealjs, print-pdf-typst | planned | `profiles/` · `profiles/README.md` | FR4, FR10 |
-| [FEAT-006](features/features.yml) | Plugin manifest (forge-plugin.yml, apiVersion 1) with JSON Schema and trust gate | planned | `packages/core/src/plugins.ts` · `docs/plugin-api.md` | FR5, FR12, NFR1 |
-| [FEAT-007](features/features.yml) | Lua filter library with golden tests | planned | `filters/` · `filters/README.md` | FR6, FR11 |
-| [FEAT-008](features/features.yml) | CLI: convert, batch, profiles, doctor | planned | [`packages/cli/src/cli.ts`](packages/cli/src/cli.ts) · [`packages/cli/README.md`](packages/cli/README.md) | FR7 |
-| [FEAT-009](features/features.yml) | GitHub Action: install pandoc and run the CLI | planned | `action/action.yml` · `action/README.md` | FR9 |
-| [FEAT-010](features/features.yml) | VS Code: convert file or selection with a format picker | planned | `packages/vscode/src/commands/convert.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR15 |
-| [FEAT-011](features/features.yml) | VS Code: profile selection | planned | `packages/vscode/src/commands/profiles.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR16 |
-| [FEAT-012](features/features.yml) | VS Code: live HTML preview (CSP-locked webview) | planned | `packages/vscode/src/preview.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR17, NFR7 |
-| [FEAT-013](features/features.yml) | VS Code: export to docx, PDF, EPUB, HTML, Typst, LaTeX, reveal.js | planned | `packages/vscode/src/commands/export.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR18 |
-| [FEAT-014](features/features.yml) | VS Code: import docx, HTML, ODT, EPUB into Markdown with media extraction | planned | `packages/vscode/src/commands/import.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR19 |
-| [FEAT-015](features/features.yml) | VS Code: batch convert a folder with progress and cancellation | planned | `packages/vscode/src/commands/batch.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR20, NFR7 |
-| [FEAT-016](features/features.yml) | VS Code: status bar item, command palette and context menus | planned | `packages/vscode/src/statusBar.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR21 |
-| [FEAT-017](features/features.yml) | VS Code: settings | planned | [`packages/vscode/package.json`](packages/vscode/package.json) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR22 |
-| [FEAT-018](features/features.yml) | VS Code: Problems panel diagnostics and output channel | planned | `packages/vscode/src/diagnostics.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR23, FR3 |
-| [FEAT-019](features/features.yml) | VS Code: Lua filter selection | planned | `packages/vscode/src/commands/filters.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR24 |
-| [FEAT-020](features/features.yml) | VS Code: citations (citeproc, bibliography, CSL) | planned | `packages/vscode/src/pandocService.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR13 |
-| [FEAT-021](features/features.yml) | VS Code: graceful pandoc-missing detection and Doctor | planned | `packages/vscode/src/commands/doctor.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR25, NFR4 |
-| [FEAT-022](features/features.yml) | VS Code: workspace trust (limited mode) | planned | `packages/vscode/src/trust.ts` · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR26, FR12 |
-| [FEAT-023](features/features.yml) | Test suite: unit (mocked runner, mocked vscode), lint, typecheck, golden | planned | [`vitest.config.ts`](vitest.config.ts) · [`tests/README.md`](tests/README.md) | FR11 |
-| [FEAT-024](features/features.yml) | CI workflow with .vsix artifact | planned | `.github/workflows/ci.yml` · [`AGENTS.md`](AGENTS.md) | FR11, NFR5 |
-| [FEAT-025](features/features.yml) | Interop: Quarto-style _extensions/ layout and pandoc-crossref detection | planned | `packages/core/src/plugins.ts` · `docs/plugin-api.md` | FR14 |
+| [FEAT-001](features/features.yml) | Conversion request → deterministic pandoc argument vector | shipped | [`packages/core/src/args.ts`](packages/core/src/args.ts) · [`packages/core/README.md`](packages/core/README.md) | FR1, NFR1, NFR2, NFR7 |
+| [FEAT-002](features/features.yml) | pandoc detection and version check | shipped | [`packages/core/src/detect.ts`](packages/core/src/detect.ts) · [`packages/core/README.md`](packages/core/README.md) | FR2, NFR3, NFR4 |
+| [FEAT-003](features/features.yml) | Structured diagnostics from pandoc stderr | shipped | [`packages/core/src/diagnostics.ts`](packages/core/src/diagnostics.ts) · [`packages/core/README.md`](packages/core/README.md) | FR3 |
+| [FEAT-004](features/features.yml) | Profile resolution (pandoc defaults files + metadata) | shipped | [`packages/core/src/profiles.ts`](packages/core/src/profiles.ts) · [`profiles/README.md`](profiles/README.md) | FR4 |
+| [FEAT-005](features/features.yml) | Fleet profiles: generic, jekyll-zer0, django-docs, harness-docs, slides-revealjs, print-pdf-typst | shipped | [`profiles/`](profiles) · [`profiles/README.md`](profiles/README.md) | FR4, FR10 |
+| [FEAT-006](features/features.yml) | Plugin manifest (forge-plugin.yml, apiVersion 1) with JSON Schema and trust gate | shipped | [`packages/core/src/plugins.ts`](packages/core/src/plugins.ts) · [`docs/plugin-api.md`](docs/plugin-api.md) | FR5, FR12, NFR1 |
+| [FEAT-007](features/features.yml) | Lua filter library with golden tests | shipped | [`filters/`](filters) · [`filters/README.md`](filters/README.md) | FR6, FR11 |
+| [FEAT-008](features/features.yml) | CLI: convert, batch, profiles, doctor | shipped | [`packages/cli/src/cli.ts`](packages/cli/src/cli.ts) · [`packages/cli/README.md`](packages/cli/README.md) | FR7 |
+| [FEAT-009](features/features.yml) | GitHub Action: install pandoc and run the CLI | partial | [`action/action.yml`](action/action.yml) · [`action/README.md`](action/README.md) | FR9 |
+| [FEAT-010](features/features.yml) | VS Code: convert file or selection with a format picker | shipped | [`packages/vscode/src/commands/convert.ts`](packages/vscode/src/commands/convert.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR15 |
+| [FEAT-011](features/features.yml) | VS Code: profile selection | shipped | [`packages/vscode/src/commands/profiles.ts`](packages/vscode/src/commands/profiles.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR16 |
+| [FEAT-012](features/features.yml) | VS Code: live HTML preview (CSP-locked webview) | shipped | [`packages/vscode/src/preview.ts`](packages/vscode/src/preview.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR17, NFR7 |
+| [FEAT-013](features/features.yml) | VS Code: export to docx, PDF, EPUB, HTML, Typst, LaTeX, reveal.js | shipped | [`packages/vscode/src/commands/export.ts`](packages/vscode/src/commands/export.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR18 |
+| [FEAT-014](features/features.yml) | VS Code: import docx, HTML, ODT, EPUB into Markdown with media extraction | shipped | [`packages/vscode/src/commands/import.ts`](packages/vscode/src/commands/import.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR19 |
+| [FEAT-015](features/features.yml) | VS Code: batch convert a folder with progress and cancellation | shipped | [`packages/vscode/src/commands/batch.ts`](packages/vscode/src/commands/batch.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR20, NFR7 |
+| [FEAT-016](features/features.yml) | VS Code: status bar item, command palette and context menus | shipped | [`packages/vscode/src/statusBar.ts`](packages/vscode/src/statusBar.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR21 |
+| [FEAT-017](features/features.yml) | VS Code: settings | shipped | [`packages/vscode/package.json`](packages/vscode/package.json) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR22 |
+| [FEAT-018](features/features.yml) | VS Code: Problems panel diagnostics and output channel | shipped | [`packages/vscode/src/diagnostics.ts`](packages/vscode/src/diagnostics.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR23, FR3 |
+| [FEAT-019](features/features.yml) | VS Code: Lua filter selection | shipped | [`packages/vscode/src/commands/filters.ts`](packages/vscode/src/commands/filters.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR24 |
+| [FEAT-020](features/features.yml) | VS Code: citations (citeproc, bibliography, CSL) | shipped | [`packages/vscode/src/pandocService.ts`](packages/vscode/src/pandocService.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR13 |
+| [FEAT-021](features/features.yml) | VS Code: graceful pandoc-missing detection and Doctor | shipped | [`packages/vscode/src/commands/doctor.ts`](packages/vscode/src/commands/doctor.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR25, NFR4 |
+| [FEAT-022](features/features.yml) | VS Code: workspace trust (limited mode) | shipped | [`packages/vscode/src/trust.ts`](packages/vscode/src/trust.ts) · [`packages/vscode/README.md`](packages/vscode/README.md) | FR8, FR26, FR12 |
+| [FEAT-023](features/features.yml) | Test suite: unit (mocked runner, mocked vscode), lint, typecheck, golden | shipped | [`vitest.config.ts`](vitest.config.ts) · [`tests/README.md`](tests/README.md) | FR11 |
+| [FEAT-024](features/features.yml) | CI workflow with .vsix artifact | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · [`AGENTS.md`](AGENTS.md) | FR11, NFR5 |
+| [FEAT-025](features/features.yml) | Interop: Quarto-style _extensions/ layout and pandoc-crossref detection | shipped | [`packages/core/src/plugins.ts`](packages/core/src/plugins.ts) · [`docs/plugin-api.md`](docs/plugin-api.md) | FR14 |
 | [FEAT-026](features/features.yml) | pandoc server transport (follow-up) | planned | [`packages/core/`](packages/core) · [`docs/research/build-vs-adopt.md`](docs/research/build-vs-adopt.md) | FR27 |
 | [FEAT-027](features/features.yml) | pandoc-wasm no-install fallback (deferred, license review first) | planned | [`packages/core/`](packages/core) · [`docs/research/build-vs-adopt.md`](docs/research/build-vs-adopt.md) | FR28 |
-| [FEAT-028](features/features.yml) | Templates library (reference docs and pandoc templates) | planned | `templates/` · `templates/README.md` | FR29 |
+| [FEAT-028](features/features.yml) | Templates library (reference docs and pandoc templates) | planned | [`templates/`](templates) · [`templates/README.md`](templates/README.md) | FR29 |
 
 **Requirement → feature trace**
 

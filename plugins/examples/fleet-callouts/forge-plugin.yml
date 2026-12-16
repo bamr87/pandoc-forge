@@ -1,0 +1,16 @@
+name: fleet-callouts
+version: 1.0.0
+apiVersion: 1
+description: Callout boxes for fleet docs — a copy of the bundled admonitions filter plus a profile that applies it
+license: MIT
+homepage: https://github.com/bamr87/pandoc-forge
+filters:
+  - name: callouts
+    path: filters/callouts.lua
+    kind: lua
+    description: GitHub-style alerts and fenced divs become callout divs
+profiles:
+  - profiles/callouts.yaml
+capabilities:
+  exec: false
+  network: false

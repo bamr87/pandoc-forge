@@ -1,0 +1,49 @@
+name: 'pandoc-forge'
+description: 'Install pandoc (pandoc/actions/setup) and run the pandoc-forge CLI: convert, batch, profiles or doctor.'
+author: 'Amr Abdel-Motaleb'
+branding:
+  icon: 'file-text'
+  color: 'blue'
+inputs:
+  args:
+    description: 'Arguments for the pandoc-forge CLI, e.g. "convert README.md --to docx -o README.docx --profile generic" or "batch docs --to html --out-dir site".'
+    required: true
+  pandoc-version:
+    description: 'pandoc release to install (empty: latest). Minimum 3.1.'
+    required: false
+    default: ''
+  node-version:
+    description: 'Node.js version used to run the CLI.'
+    required: false
+    default: '22'
+  working-directory:
+    description: 'Directory the CLI runs in (the workspace whose .pandoc-forge/ is read).'
+    required: false
+    default: '.'
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Install pandoc
+      uses: pandoc/actions/setup@v1
+      with:
+        version: ${{ inputs.pandoc-version }}
+    - name: Build the pandoc-forge CLI
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}/.."
+        npm install --no-audit --no-fund --silent
+        npm run build -w packages/core -w packages/cli --silent
+    - name: Run pandoc-forge
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        PANDOC_FORGE_HOME: ${{ github.action_path }}/..
+        FORGE_ARGS: ${{ inputs.args }}
+      run: |
+        # FORGE_ARGS is split on whitespace into an argument vector; quote paths without spaces.
+        read -r -a argv <<< "$FORGE_ARGS"
+        node "${{ github.action_path }}/../packages/cli/dist/cli.js" "${argv[@]}"
