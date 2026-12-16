@@ -1,0 +1,29 @@
+# dependencies and lockfiles (fleet rule: always latest, no committed lockfiles)
+node_modules/
+package-lock.json
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+
+# build output
+dist/
+out/
+*.tsbuildinfo
+*.vsix
+.vscode-test/
+
+# test and tool output
+coverage/
+tests/golden/**/actual.*
+.tmp/
+
+# editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# local environment (never commit secrets)
+.env
+.env.*
+!.env.example

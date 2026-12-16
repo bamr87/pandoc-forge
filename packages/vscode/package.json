@@ -1,0 +1,30 @@
+{
+  "name": "pandoc-forge",
+  "displayName": "Pandoc Forge",
+  "description": "Convert, export, import, preview and batch-process documents with pandoc: profiles, Lua filters, citations, diagnostics and a doctor",
+  "version": "0.1.0",
+  "publisher": "bamr87",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bamr87/pandoc-forge.git",
+    "directory": "packages/vscode"
+  },
+  "engines": {
+    "vscode": "^1.104.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {},
+  "scripts": {
+    "build": "echo 'extension build lands with the MVP PR'",
+    "package": "echo 'vsce package lands with the MVP PR'"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.104.0"
+  }
+}

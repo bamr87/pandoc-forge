@@ -1,0 +1,36 @@
+{
+  "name": "pandoc-forge-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Universal document transformation on pandoc: core library, CLI, VS Code extension, profiles, Lua filters and a plugin API",
+  "license": "MIT",
+  "author": "Amr Abdel-Motaleb",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bamr87/pandoc-forge.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "npm run build -w packages/core --silent && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/vscode/tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:golden": "vitest run --config vitest.golden.config.ts",
+    "build": "npm run build -w packages/core && npm run build -w packages/cli && npm run build -w packages/vscode",
+    "package": "npm run package -w packages/vscode",
+    "cli": "npm run build -w packages/core -w packages/cli --silent && node packages/cli/dist/cli.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^26.0.0",
+    "eslint": "^10.0.0",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}

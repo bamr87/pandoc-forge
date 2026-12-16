@@ -1,0 +1,29 @@
+{
+  "name": "@pandoc-forge/cli",
+  "version": "0.1.0",
+  "description": "pandoc-forge CLI: convert, batch, profiles, doctor — on @pandoc-forge/core",
+  "license": "MIT",
+  "author": "Amr Abdel-Motaleb",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bamr87/pandoc-forge.git",
+    "directory": "packages/cli"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "pandoc-forge": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@pandoc-forge/core": "^0.1.0"
+  }
+}

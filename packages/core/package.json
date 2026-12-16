@@ -1,0 +1,35 @@
+{
+  "name": "@pandoc-forge/core",
+  "version": "0.1.0",
+  "description": "Find, invoke and interpret pandoc: detection, argument building, structured diagnostics, profiles (defaults files) and plugin manifests",
+  "license": "MIT",
+  "author": "Amr Abdel-Motaleb",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bamr87/pandoc-forge.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist"
+  }
+}
