@@ -1,0 +1,18 @@
+# name: slides-revealjs
+# description: reveal.js slide deck — second-level headings start slides, white theme, slide transition
+# targets: revealjs, html
+#
+# `pandoc --defaults profiles/slides-revealjs.yaml talk.md -o talk.html`. reveal.js itself is loaded
+# from pandoc's default CDN URL; set `revealjs-url` in variables to a local copy for offline decks.
+to: revealjs
+standalone: true
+slide-level: 2
+incremental: false
+html-math-method:
+  method: mathml
+variables:
+  theme: white
+  transition: slide
+  controls: true
+  progress: true
+  hash: true

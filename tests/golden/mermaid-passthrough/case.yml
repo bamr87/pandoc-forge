@@ -1,0 +1,7 @@
+description: a mermaid code block becomes a <pre class="mermaid"> in HTML and stays a code block in Markdown
+input: input.md
+args: ["--from=markdown", "--to=html", "--lua-filter=../../../filters/mermaid-passthrough.lua"]
+expected: expected.html
+also:
+  - args: ["--from=markdown", "--to=gfm", "--lua-filter=../../../filters/mermaid-passthrough.lua"]
+    expected: expected.md

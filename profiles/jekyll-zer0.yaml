@@ -1,0 +1,17 @@
+# name: jekyll-zer0
+# description: Jekyll (zer0-mistakes) posts and pages — front matter preserved, kramdown-friendly GFM, Liquid stripped
+# targets: gfm, markdown, docx, html
+#
+# For zer0-mistakes / it-journey style Jekyll content. The reader keeps the YAML front matter as
+# metadata, the writer emits it back as a YAML block (standalone), lines are not re-wrapped so
+# kramdown sees the author's line breaks, and the bundled filter drops Liquid tags that would be
+# literal text outside Jekyll. Paths use ${.} (the directory of this file) so the profile works
+# from any working directory.
+from: markdown+yaml_metadata_block+emoji+autolink_bare_uris+hard_line_breaks-smart
+to: gfm+yaml_metadata_block+hard_line_breaks
+standalone: true
+wrap: preserve
+markdown-headings: atx
+filters:
+  - type: lua
+    path: ${.}/../filters/strip-jekyll-liquid.lua

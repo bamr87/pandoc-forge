@@ -1,0 +1,8 @@
+# name: callouts
+# description: HTML with the fleet-callouts filter applied (example plugin profile)
+# targets: html
+to: html
+standalone: true
+filters:
+  - type: lua
+    path: ${.}/../filters/callouts.lua
